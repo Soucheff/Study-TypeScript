@@ -1,0 +1,14 @@
+{
+  "name": "study-typescript",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Plano de estudo TypeScript fullstack (12 semanas). Veja /memories/session/plan.md.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test --test-reporter=spec \"week-01-js-modern/exercises/*.js\"",
+    "test:week1": "node --test --test-reporter=spec \"week-01-js-modern/exercises/*.js\""
+  }
+}
