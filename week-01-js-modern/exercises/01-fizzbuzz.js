@@ -16,8 +16,32 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 export function fizzBuzz(n) {
-  // TODO: implemente
-  throw new Error('Not implemented');
+
+  return Array.from({ length: n }, (_, idx) => {
+    const i = idx + 1;
+    const s = (i % 3 === 0 ? 'Fizz' : '') + (i % 5 === 0 ? 'Buzz' : '');
+    return s || String(i);
+  });
+
+  /*const arrResult = []
+  for (let i = 1; i <= n ; i++){
+    let result = '';
+    if (i % 3 === 0){
+      result = "Fizz";
+
+    }
+    if (i % 5 === 0){
+      result += "Buzz";
+
+    }
+    if (result === ''){
+      result = `${i}`;
+    }
+
+    arrResult.push(result);
+  }
+  return arrResult;
+  */
 }
 
 test('fizzBuzz(5) retorna os 5 primeiros', () => {

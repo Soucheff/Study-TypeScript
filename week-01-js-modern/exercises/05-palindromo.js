@@ -12,8 +12,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 export function ehPalindromo(s) {
-  // TODO
-  throw new Error('Not implemented');
+  const normalizada = s.toLowerCase().replaceAll(' ', '');
+  const reversa = normalizada.split('').reverse().join('');
+  return normalizada === reversa;
 }
 
 test('palíndromo simples', () => assert.equal(ehPalindromo('arara'), true));

@@ -10,8 +10,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 export function somaArray(numeros) {
-  // TODO
-  throw new Error('Not implemented');
+  return numeros.reduce(
+    (accumulator, currentValue) => accumulator+currentValue,0
+  )
 }
 
 test('soma normal', () => assert.equal(somaArray([1, 2, 3, 4]), 10));

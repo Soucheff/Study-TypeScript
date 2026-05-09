@@ -11,8 +11,17 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 export function contarVogais(s) {
-  // TODO
-  throw new Error('Not implemented');
+  /*const vogais = ['a','e','i','o','u'];
+  let countVogais = 0;
+  for (const element of s){
+    if(vogais.includes(element.toLowerCase())){
+      countVogais++;
+    }
+  };
+  return countVogais;*/
+  //return (s.match(/[aeiou]/gi) ?? []).length;
+  //return [...s].filter(ch => 'aeiou'.includes(ch.toLowerCase())).length;
+
 }
 
 test('palavra simples', () => assert.equal(contarVogais('JavaScript'), 3));
