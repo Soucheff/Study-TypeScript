@@ -20,7 +20,7 @@ export function contarVogais(s) {
   };
   return countVogais;*/
   //return (s.match(/[aeiou]/gi) ?? []).length;
-  //return [...s].filter(ch => 'aeiou'.includes(ch.toLowerCase())).length;
+  return [...s].filter(ch => 'aeiou'.includes(ch.toLowerCase())).length;
 
 }
 

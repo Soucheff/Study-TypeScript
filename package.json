@@ -8,7 +8,14 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test --test-reporter=spec \"week-01-js-modern/exercises/*.js\"",
-    "test:week1": "node --test --test-reporter=spec \"week-01-js-modern/exercises/*.js\""
+    "test": "npm run test:week1 && npm run test:week2",
+    "test:week1": "node --test --test-reporter=spec \"week-01-js-modern/exercises/*.js\"",
+    "test:week2": "node --import tsx --test --test-reporter=spec \"week-02-typescript-basics/exercises/*.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.2",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3"
   }
 }
