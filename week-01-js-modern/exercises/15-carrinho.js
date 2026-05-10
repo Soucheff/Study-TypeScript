@@ -17,8 +17,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 export function total(itens, descontoPercentual = 0) {
-  // TODO
-  throw new Error('Not implemented');
+  const subTotal = itens.reduce((acc, {preco,quantidade}) => 
+    acc += preco * quantidade,
+    0
+  );
+  return Number((subTotal * (1 - descontoPercentual / 100)).toFixed(2));
 }
 
 const cart = [

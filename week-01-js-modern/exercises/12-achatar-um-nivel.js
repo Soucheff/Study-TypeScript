@@ -12,8 +12,28 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 export function achatarUmNivel(arr) {
-  // TODO
-  throw new Error('Not implemented');
+  //reduce + concat
+
+  return arr.reduce(
+    (acc, el) => acc.concat(el),
+    []
+  );
+
+  //loop
+  /*
+  const arrAchatado = []
+  
+  for (const elemento of arr){
+
+    if (Array.isArray(elemento)){
+      arrAchatado.push(...elemento);
+    }else{
+      arrAchatado.push(elemento);
+    }
+
+  }
+  return arrAchatado;
+  */
 }
 
 test('achata um nível', () =>

@@ -12,8 +12,30 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 export function agruparPorLetra(palavras) {
-  // TODO
-  throw new Error('Not implemented');
+  
+  /*
+  const dictAgrupamento = {};
+  for (const palavra of palavras) {
+    if (!palavra) continue;
+
+    const inicial = palavra.at(0).toLowerCase();
+    if(dictAgrupamento[inicial]){
+      dictAgrupamento[inicial].push(palavra);
+    }else{
+      dictAgrupamento[inicial] = [palavra];
+    }
+
+  }
+  return dictAgrupamento;
+  */
+  
+  return palavras.reduce((acc,palavra) => {
+    const inicial = palavra.at(0)?.toLowerCase();
+    if(inicial)  (acc[inicial] ??= []).push(palavra);
+    return acc;
+  },{});
+
+  
 }
 
 test('agrupamento simples', () => {

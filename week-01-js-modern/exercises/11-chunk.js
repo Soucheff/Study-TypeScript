@@ -13,8 +13,18 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 export function chunk(arr, tamanho) {
-  // TODO
-  throw new Error('Not implemented');
+  if ( tamanho <= 0 ) return [];
+
+  const arrChuncks = [];
+  
+  for (let i = 0; i < arr.length; i+=tamanho){
+    const startSlice = i;
+    const endSlice = i+tamanho;
+    arrChuncks.push(arr.slice(startSlice,endSlice));
+  }
+
+  return arrChuncks;
+
 }
 
 test('divisão exata', () =>

@@ -11,8 +11,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 export function unicos(arr) {
-  // TODO
-  throw new Error('Not implemented');
+  return arr.filter((value, idx, self) => self.indexOf(value) === idx)  
 }
 
 test('números repetidos', () =>

@@ -10,8 +10,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 export function filtrarAdultos(pessoas) {
-  // TODO
-  throw new Error('Not implemented');
+  //return pessoas.filter(pessoa => pessoa.idade >= 18 ).map(({ nome }) => ({ nome }));
+  return pessoas.reduce((acc, {nome,idade})=>{
+    if(idade >= 18) acc.push({ nome });
+    return acc;
+  },[]);
 }
 
 const dataset = [

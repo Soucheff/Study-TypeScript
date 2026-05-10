@@ -15,8 +15,40 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 export function mediaPorAluno(notas) {
-  // TODO
-  throw new Error('Not implemented');
+
+  /*
+  if(!notas) return {};
+  const arrEstudantes = notas.reduce((acc, item) => {
+    acc[item.aluno] ??= 0;
+    acc[item.aluno]++;
+    return acc;
+  }, {});
+  const mediaNotas = notas.reduce((acc, item) => {
+    acc[item.aluno] ??= 0;
+    acc[item.aluno] += item.nota;
+    return acc;
+  }, {});
+  
+  for (const aluno in mediaNotas){
+    mediaNotas[aluno] = Number((mediaNotas[aluno] / arrEstudantes[aluno]).toFixed(2));
+  }
+
+  return mediaNotas;
+  */
+
+  const totais = notas.reduce((acc, { aluno, nota }) => {
+    acc[aluno] ??= { soma: 0, count: 0 };
+    acc[aluno].soma += nota;
+    acc[aluno].count++;
+    return acc;
+  }, {});
+
+  return Object.fromEntries(
+    Object.entries(totais).map(([aluno, { soma, count }]) =>
+      [aluno, Number((soma / count).toFixed(2))]
+    )
+  );
+
 }
 
 test('média simples', () => {
